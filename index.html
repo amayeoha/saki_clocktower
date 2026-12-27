@@ -3,206 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#3a211d">
-<meta name="description" content="시계탑의 작은 시간지기, 사키(SAKI)를 위한 비공식 팬 페이지">
-<title>사키의 시계탑 | SAKI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#681f2b">
+<title>사키의 시계탑</title>
 <style>
-:root{--ink:#2c1b19;--brown:#50332c;--brown2:#785044;--red:#9e3037;--red2:#c04b4d;--cream:#f4ead9;--paper:#e9dbc4;--gold:#c69b5d;--line:rgba(90,53,41,.22)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'Noto Serif KR',serif;cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cg fill='%23a33b3d' stroke='%233b2521' stroke-width='1.5'%3E%3Cpath d='M16 1h4l1.3 4.2 3 1.2 3.7-2.2 2.8 2.8-2.2 3.7 1.2 3L34 15v4l-4.2 1.3-1.2 3 2.2 3.7-2.8 2.8-3.7-2.2-3 1.2L20 34h-4l-1.3-4.2-3-1.2L8 30.8 5.2 28l2.2-3.7-1.2-3L2 20v-4l4.2-1.3 1.2-3L5.2 8 8 5.2l3.7 2.2 3-1.2z'/%3E%3Ccircle cx='18' cy='18' r='5' fill='%23e9c78e'/%3E%3C/g%3E%3C/svg%3E") 18 18, auto}
-a,button,label{cursor:pointer}
-a{color:inherit;text-decoration:none}
-button,input,textarea{font:inherit}
-.wrap{width:min(1120px,calc(100% - 44px));margin:auto}
-.topbar{height:76px;background:#38231f;color:#f4ead9;border-bottom:1px solid rgba(198,155,93,.35);position:sticky;top:0;z-index:20}
-.nav{height:100%;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px;font-family:'Gowun Batang',serif;letter-spacing:.12em;font-weight:bold}
-.brand-mark{width:37px;height:37px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:#e4bd7d;font-size:22px}
-.navlinks{display:flex;gap:30px;font-size:12px;letter-spacing:.12em;color:#e7d6c0}
-.navlinks a{padding:10px 0;position:relative}.navlinks a:after{content:"";position:absolute;bottom:2px;left:0;width:0;height:1px;background:var(--gold);transition:.25s}.navlinks a:hover:after{width:100%}
-.hero{min-height:660px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 48%,#74413a 0,#4b2c28 35%,#2c1b19 78%);color:#f7ead6}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,19,18,.38),transparent 65%),repeating-linear-gradient(90deg,transparent 0 79px,rgba(214,174,115,.035) 80px)}
-.hero:after{content:"";position:absolute;inset:18px;border:1px solid rgba(198,155,93,.23);pointer-events:none}
-.hero-inner{position:relative;z-index:1;min-height:660px;display:grid;grid-template-columns:1fr 1.08fr;align-items:center}
-.hero-copy{padding:80px 0 90px 4.5%;position:relative;z-index:2}
-.eyebrow{font-size:11px;letter-spacing:.28em;color:#d4ae78;text-transform:uppercase}
-.hero h1{font-family:'Gowun Batang',serif;font-size:clamp(58px,8vw,106px);font-weight:400;letter-spacing:.06em;line-height:1;margin:24px 0 18px}
-.hero h1 span{display:block;font-family:'Noto Serif KR',serif;font-size:15px;letter-spacing:.4em;color:#d7b78c;margin-top:22px}
-.hero-quote{font-size:clamp(16px,2vw,20px);line-height:2.05;color:#f0dfc9;margin:36px 0 12px}
-.hero-sub{font-size:12px;letter-spacing:.08em;color:#c7a98a}
-.cta{display:inline-flex;align-items:center;gap:22px;margin-top:38px;padding:14px 20px;border:1px solid #b88a56;color:#f2d7aa;font-size:11px;letter-spacing:.15em;transition:.25s}
-.cta:hover{background:#9e3037;border-color:#9e3037}
-.hero-art{height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0}
-.hero-art:before{content:"";position:absolute;width:min(85%,510px);aspect-ratio:1;border:1px solid rgba(213,174,115,.35);border-radius:50%;top:15%;left:7%;box-shadow:0 0 0 20px rgba(213,174,115,.035),0 0 0 48px rgba(213,174,115,.025)}
-.hero-art img{position:relative;z-index:1;width:120%;max-width:720px;max-height:660px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 22px 25px rgba(0,0,0,.28));transform:translate(2%,5%)}
-.clock-stamp{position:absolute;z-index:2;right:4%;top:17%;width:104px;height:104px;border:1px solid rgba(220,184,129,.55);border-radius:50%;display:grid;place-items:center;color:#dfbd8d;font-family:'Gowun Batang',serif;font-size:11px;letter-spacing:.12em;text-align:center;background:rgba(42,25,22,.28)}
-.clock-stamp b{font-size:25px;display:block;font-weight:400}
-.section{padding:105px 0;position:relative}
-.section-head{text-align:center;margin-bottom:52px}
-.kicker{font-size:10px;letter-spacing:.32em;color:var(--red);text-transform:uppercase}
-.section h2{font-family:'Gowun Batang',serif;font-size:clamp(34px,4vw,48px);font-weight:400;margin:13px 0 12px;color:#3b2521}
-.section-desc{font-size:13px;color:#866e5d;letter-spacing:.04em}
-.profile{background:#eadcc7}
-.profile-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:55px;align-items:center}
-.profile-image{position:relative;background:#d9c4a9;padding:20px;min-height:440px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.profile-image:before{content:"";position:absolute;inset:12px;border:1px solid rgba(94,55,43,.35)}
-.profile-image img{position:relative;width:100%;max-height:440px;object-fit:contain;mix-blend-mode:multiply}
-.profile-image small{position:absolute;bottom:26px;left:28px;font-size:9px;letter-spacing:.2em;color:#795b4a}
-.profile-info{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.info-row{display:grid;grid-template-columns:125px 1fr;padding:18px 8px;border-bottom:1px solid var(--line);align-items:center}
-.info-row:last-child{border:0}
-.info-label{font-size:10px;letter-spacing:.2em;color:#986d50}
-.info-value{font-size:15px;color:#3b2924}
-.info-value strong{color:var(--red);font-weight:600}
-.story{background:#f6efe3}
-.story-card{max-width:850px;margin:auto;position:relative;padding:58px 70px;background:#efe3d1;border:1px solid #d5c1a4;box-shadow:0 15px 40px rgba(73,43,32,.07)}
-.story-card:before,.story-card:after{content:"✦";position:absolute;color:#b78b55;font-size:20px}.story-card:before{top:20px;left:25px}.story-card:after{bottom:20px;right:25px}
-.story-title{text-align:center;font-family:'Gowun Batang',serif;font-size:25px;margin-bottom:28px;color:#743a34}
-.story-card p{font-size:14px;line-height:2.25;color:#59463a;margin:0 0 17px;word-break:keep-all}
-.story-end{text-align:center;color:var(--red);letter-spacing:.18em;font-size:10px;margin-top:35px}
-.gallery{background:#e5d4bd}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.gallery-item{margin:0;background:#f4ead9;padding:10px;border:1px solid #d0b99a;transition:.25s}
-.gallery-item:hover{transform:translateY(-6px);box-shadow:0 14px 28px rgba(57,32,26,.12)}
-.gallery-item img{display:block;width:100%;height:330px;object-fit:cover;background:#d7c2aa}
-.gallery-item figcaption{padding:14px 5px 7px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#50352d}
-.gallery-item figcaption span{font-size:9px;color:#a07856;letter-spacing:.14em}
-.fanart{background:#3c2521;color:#f4ead9}
-.fanart .section h2,.fanart h2{color:#f2e3ce}
-.fanart .section-desc{color:#c6a98c}
-.upload-panel{max-width:850px;margin:auto;border:1px solid rgba(207,166,112,.45);padding:35px;background:#4b3029}
-.upload-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.upload-form input,.upload-form textarea{width:100%;border:1px solid rgba(219,185,140,.4);background:#39231f;color:#f4ead9;padding:13px 14px;outline:none;font-size:12px}
-.upload-form input:focus,.upload-form textarea:focus{border-color:#d2a66e}
-.upload-form textarea{grid-column:1/-1;min-height:80px;resize:vertical}
-.file-label{grid-column:1/-1;border:1px dashed #bd9567;padding:25px;text-align:center;color:#e2c69e;font-size:12px;line-height:1.9}
-.file-label input{display:none}
-.upload-actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.upload-btn{border:0;background:#a53a3e;color:white;padding:13px 22px;font-size:11px;letter-spacing:.12em}
-.upload-note{font-size:10px;color:#c6a98c;line-height:1.7}
-.fan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-.fan-card{background:#f0e4d1;color:#422b25;padding:10px}
-.fan-card img{width:100%;height:220px;object-fit:cover;display:block;background:#ddcbb3}
-.fan-card h3{font-size:13px;margin:12px 5px 4px}.fan-card p{font-size:10px;color:#8a6d59;margin:0 5px 8px}
-.empty{grid-column:1/-1;text-align:center;padding:25px;color:#c8a98a;font-size:12px;border:1px dashed rgba(207,166,112,.3)}
-.footer{background:#291a18;color:#c9ad8e;padding:34px 0;text-align:center;font-size:10px;letter-spacing:.1em;line-height:2}
-.footer b{font-family:'Gowun Batang',serif;font-size:17px;letter-spacing:.2em;color:#e6c99c}
-.backtop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border:1px solid #b68c5b;border-radius:50%;background:#3b2521;color:#f0d7ac;z-index:10;font-size:20px;box-shadow:0 4px 14px #0002}
-@media(max-width:760px){.topbar{height:65px}.navlinks{gap:13px;font-size:10px}.brand{font-size:12px}.hero,.hero-inner{min-height:unset}.hero-inner{grid-template-columns:1fr}.hero-copy{padding:75px 5% 0}.hero h1{font-size:72px}.hero-art{height:390px;margin-top:-5px}.hero-art img{width:100%;max-height:410px}.clock-stamp{top:5%;right:6%;width:80px;height:80px}.section{padding:75px 0}.profile-grid{grid-template-columns:1fr;gap:30px}.profile-image{min-height:300px}.profile-image img{max-height:340px}.story-card{padding:48px 28px}.gallery-grid{grid-template-columns:1fr 1fr}.gallery-item img{height:250px}.upload-panel{padding:20px}.fan-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}.navlinks{gap:9px;font-size:9px;letter-spacing:0}.brand-mark{width:31px;height:31px}.hero h1{font-size:62px}.hero-art{height:320px}.gallery-grid{grid-template-columns:1fr}.gallery-item img{height:auto;max-height:420px;object-fit:contain}.upload-form{grid-template-columns:1fr}.upload-form textarea,.file-label,.upload-actions{grid-column:1}.fan-grid{grid-template-columns:1fr 1fr}.fan-card img{height:160px}.info-row{grid-template-columns:95px 1fr}.info-value{font-size:13px}}
+@import url('https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap');
+:root{--wine:#742936;--red:#a83c49;--rose:#c8797d;--brown:#51352f;--ink:#392522;--cream:#f8f0e7;--paper:#fffaf4;--gold:#c7a36a;--line:#dfc9b9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'IBM Plex Sans KR',sans-serif;cursor:none}
+a,button{cursor:none}a{color:inherit;text-decoration:none}
+#cursor{position:fixed;z-index:99;width:30px;height:30px;pointer-events:none;transform:translate(-50%,-50%);color:#d2a85f;filter:drop-shadow(0 2px 2px #3b1e1b66);font-size:28px;line-height:1}
+.no-cursor{cursor:auto}
+.topbar{position:fixed;z-index:20;top:0;left:0;right:0;padding:17px 5vw;display:flex;justify-content:space-between;align-items:center;background:#f8f0e7e8;backdrop-filter:blur(12px);border-bottom:1px solid #d9c4b4}
+.brand{font:700 19px 'Gowun Batang';letter-spacing:.16em;color:var(--wine)}nav{display:flex;gap:30px;font-size:12px;letter-spacing:.13em;color:#76564c}nav a:hover{color:var(--red)}
+.hero{min-height:760px;padding:130px 8vw 75px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;position:relative;overflow:hidden;background:radial-gradient(circle at 80% 40%,#e8c8bb 0,transparent 35%),linear-gradient(135deg,#f8f0e7,#f1dfd4)}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #c7a36a66;border-radius:50%;right:8%;top:14%;box-shadow:0 0 0 22px #c7a36a12,0 0 0 55px #c7a36a0c}
+.hero-copy{position:relative;z-index:2;max-width:560px}.eyebrow{font-size:11px;letter-spacing:.28em;color:var(--red);font-weight:600}.hero h1{font:700 clamp(52px,8vw,100px)/.98 'Gowun Batang';letter-spacing:-.06em;color:var(--wine);margin:25px 0 18px}.hero h1 span{display:block;font:400 16px 'IBM Plex Sans KR';letter-spacing:.34em;margin-top:22px;color:#916d5d}.hero-quote{font:400 clamp(17px,2vw,23px)/1.9 'Gowun Batang';margin:32px 0 12px;max-width:460px}.hero-sub{font-size:12px;letter-spacing:.1em;color:#9a786a}.cta{display:inline-flex;align-items:center;gap:15px;margin-top:35px;padding:13px 22px;border:1px solid var(--wine);color:var(--wine);font-size:11px;letter-spacing:.18em;transition:.25s}.cta:hover{background:var(--wine);color:white}
+.hero-art{position:relative;z-index:1;display:flex;justify-content:center;align-items:center}.hero-art:before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:#a83c4910;border:1px solid #a83c4944}.hero-art img{position:relative;width:100%;max-height:590px;object-fit:contain;display:block;filter:drop-shadow(0 12px 12px #55332d25);mix-blend-mode:multiply}
+.antique-frame{position:relative;width:min(100%,540px);padding:17px;background:linear-gradient(135deg,#e7d2a8,#987044 18%,#e8d4a9 32%,#765039 48%,#d7b77e 68%,#765039);border:2px solid #68452f;box-shadow:0 18px 32px #55332d30,inset 0 0 0 3px #f4e2bd,inset 0 0 0 7px #8b603d}
+.antique-frame:before{content:"✦";position:absolute;z-index:2;top:5px;left:50%;transform:translateX(-50%);color:#6f3b32;font-size:17px;text-shadow:0 1px #f8e6bd}
+.antique-frame:after{content:"";position:absolute;inset:9px;border:1px solid #f1dfb8;pointer-events:none}
+.clock-mark{position:absolute;right:4%;bottom:7%;font:12px 'Gowun Batang';letter-spacing:.22em;color:#9b7666;writing-mode:vertical-rl}
+.section{padding:105px 9vw;position:relative}.section-head{text-align:center;margin-bottom:55px}.section-head .eyebrow{display:block}.section-head h2{font:700 clamp(32px,5vw,52px) 'Gowun Batang';color:var(--wine);margin:13px 0}.section-head p{font-size:12px;color:#98786b;letter-spacing:.12em}
+.profile{background:var(--paper)}.profile-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:center}.profile-art{background:#f2e3da;border:1px solid var(--line);padding:25px;position:relative}.profile-art:after{content:"SAKI / 01";position:absolute;bottom:12px;right:18px;font-size:9px;letter-spacing:.2em;color:#98786b}.profile-art img{width:100%;display:block;max-height:570px;object-fit:contain}.profile-info{border-top:1px solid var(--line)}.info-row{display:grid;grid-template-columns:115px 1fr;padding:17px 5px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.8}.info-row strong{font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:600}.info-row span{color:#61483e}.info-row .story{font:15px/2 'Gowun Batang';white-space:pre-line}
+.story-section{background:#5b302e;color:#f8eee5;overflow:hidden}.story-section:before,.story-section:after{content:"";position:absolute;border:1px solid #d5b27b55;border-radius:50%;width:420px;height:420px;top:15%;left:-230px}.story-section:after{left:auto;right:-240px;top:auto;bottom:-230px;width:500px;height:500px}.story-section .section-head h2{color:#f6e8d8}.story-section .section-head p{color:#d2b2a1}.story-card{max-width:820px;margin:auto;border:1px solid #c7a36a88;padding:clamp(25px,5vw,55px);background:#4c2928a8;position:relative}.story-card:before{content:"❝";font:70px 'Gowun Batang';color:var(--gold);position:absolute;top:-27px;left:25px}.story-card p{font:16px/2.25 'Gowun Batang';color:#f2e4d8;margin:0}.story-card p+p{margin-top:18px}.story-end{text-align:center;color:#d9b77e;letter-spacing:.25em;font-size:10px;margin-top:30px}
+.gallery{background:#efe1d8}.gallery-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}.gallery figure{margin:0;background:#fff9f3;padding:12px;border:1px solid #dfc9b9;box-shadow:0 10px 25px #55332d0b;display:flex;flex-direction:column;min-width:0}.gallery img{width:100%;height:370px;aspect-ratio:4/5;object-fit:contain;display:block;background:#ead8ce;padding:8px}.gallery figure:nth-child(1) img{object-fit:contain}.gallery figcaption{padding:13px 5px 4px;font:13px 'Gowun Batang';color:#79564c;letter-spacing:.08em}
+.footer{background:#321f1e;color:#d9c2b3;text-align:center;padding:55px 20px}.footer .sig{font:700 25px 'Gowun Batang';letter-spacing:.2em;color:#e5c58e}.footer p{font-size:10px;letter-spacing:.2em;margin:15px 0 0;color:#b08d7d}
+.gear{display:inline-block;animation:spin 12s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){body{cursor:auto}#cursor{display:none}a,button{cursor:pointer}.topbar{padding:14px 5vw}.brand{font-size:15px}nav{gap:13px;font-size:9px}.hero{grid-template-columns:1fr;padding:115px 8vw 50px;gap:20px;min-height:auto}.hero-copy{text-align:center;margin:auto}.hero-quote{margin-left:auto;margin-right:auto}.hero-art img{max-height:440px}.clock-mark{display:none}.section{padding:75px 7vw}.profile-grid{grid-template-columns:1fr;gap:35px}.profile-art{max-width:430px;margin:auto}.info-row{grid-template-columns:90px 1fr}.gallery-grid{grid-template-columns:1fr 1fr}.gallery img{height:250px}.gallery figure:last-child{grid-column:1/-1}.gallery figure:last-child img{height:320px}}
+@media(max-width:420px){nav{gap:8px}.gallery-grid{grid-template-columns:1fr}.gallery figure:last-child{grid-column:auto}.gallery img,.gallery figure:last-child img{height:330px;object-fit:contain}}
+
+.fanpage{background:var(--paper)}
+.fanpage-wrap{max-width:1050px;margin:auto}
+.fan-upload{background:#fff9f3;border:1px solid var(--line);padding:clamp(20px,4vw,34px);box-shadow:0 12px 28px #55332d0a}
+.fan-upload h3{font:700 25px 'Gowun Batang';color:var(--wine);margin:0 0 9px}
+.fan-help{font-size:13px;line-height:1.9;color:#98786b;margin:0 0 22px}
+.fan-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fan-form input,.fan-form textarea{width:100%;min-width:0;padding:13px;border:1px solid var(--line);background:#fffdf9;color:var(--ink);font:13px 'IBM Plex Sans KR',sans-serif}
+.fan-form textarea{grid-column:1/-1;resize:vertical;min-height:82px}
+.fan-form input[type=file]{grid-column:1/-1;background:#f8f0e7}
+.fan-submit{justify-self:start;border:1px solid var(--wine);background:var(--wine);color:#fff;padding:13px 22px;font:500 12px 'IBM Plex Sans KR',sans-serif;letter-spacing:.08em}
+.fan-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.fan-entry{background:#f2e3da;border:1px solid var(--line);padding:10px;min-width:0;position:relative}
+.fan-entry img{width:100%;height:280px;object-fit:contain;display:block;background:#fff}
+.fan-entry h4{font:700 16px 'Gowun Batang';color:var(--wine);margin:12px 3px 4px;overflow-wrap:anywhere}
+.fan-entry p{font-size:12px;line-height:1.7;color:#79564c;margin:4px 3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fan-entry small{display:block;color:#a18475;font-size:10px;margin:9px 3px 2px}
+.fan-delete{position:absolute;top:17px;right:17px;border:1px solid #fff;background:#4b2929dd;color:white;padding:6px 9px;font-size:10px}
+.fan-empty{text-align:center;color:#98786b;font:15px 'Gowun Batang';padding:35px 15px;border:1px dashed var(--line);margin-top:25px}
+.fan-status{font-size:12px;color:var(--red);margin-top:12px;min-height:20px}
+@media(max-width:760px){.fan-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.fan-entry img{height:220px}}
+@media(max-width:460px){.fan-wall{grid-template-columns:1fr}.fan-entry img{height:300px}.fan-form{grid-template-columns:1fr}.fan-form textarea,.fan-form input[type=file]{grid-column:auto}}
 </style>
 </head>
 <body>
-<header class="topbar">
- <div class="wrap nav">
-  <a class="brand" href="#home"><span class="brand-mark">⚙</span><span>사키의 시계탑</span></a>
-  <nav class="navlinks"><a href="#profile">프로필</a><a href="#story">세계관</a><a href="#gallery">갤러리</a><a href="#fanart">팬아트</a></nav>
- </div>
-</header>
+<div id="cursor">⚙</div>
+<header class="topbar"><a class="brand" href="#home">SAKI <span class="gear">✥</span></a><nav><a href="#profile">프로필</a><a href="#story">세계관</a><a href="#gallery">갤러리</a><a href="#fanpage">팬 페이지</a></nav></header>
 <main>
 <section class="hero" id="home">
- <div class="wrap hero-inner">
-  <div class="hero-copy">
-   <div class="eyebrow">THE KEEPER OF THE CLOCKTOWER · EST. 1800s</div>
-   <h1>SAKI<span>시계탑의 작은 시간지기</span></h1>
-   <p class="hero-quote">“멈춰버린 시계에도,<br>다시 태엽을 감아줄 누군가는 있는 법이니까.”</p>
-   <p class="hero-sub">붉은 태엽이 다시 움직이기 시작한 순간.</p>
-   <a class="cta" href="#profile">시계지기 만나기 <span>↘</span></a>
-  </div>
-  <div class="hero-art">
-   <div class="clock-stamp"><div><b>Ⅻ</b>TIME KEEPER</div></div>
-   <img src="assets/saki-hero.png" alt="사키의 일러스트">
-  </div>
- </div>
+<div class="hero-copy"><div class="eyebrow">THE KEEPER OF THE CLOCKTOWER · EST. 1800s</div><h1>SAKI<span>시계탑의 작은 시간지기</span></h1>
+<p class="hero-quote">“멈춰버린 시계에도,<br>다시 태엽을 감아줄 누군가는 있는 법이니까.”</p>
+<p class="hero-sub">붉은 태엽이 다시 움직이기 시작한 순간.</p>
+<a class="cta" href="#profile">MEET THE KEEPER <span>↘</span></a></div>
+<div class="hero-art"><div class="antique-frame"><img src="assets/hero_saki.webp" alt="사키의 일러스트"></div></div><div class="clock-mark">A TALE BEYOND TIME · SAKI</div>
 </section>
+<section class="section profile" id="profile"><div class="section-head"><span class="eyebrow">CHARACTER FILE / 001</span><h2>PROFILE</h2><p>ABOUT THE CLOCKWORK RABBIT</p></div>
+<div class="profile-grid"><div class="profile-art"><img src="assets/profile_saki.webp" alt="사키 전신 일러스트"></div><div class="profile-info">
+<div class="info-row"><strong>NAME</strong><span>사키 (SAKI)</span></div><div class="info-row"><strong>AGE</strong><span>300살 이상</span></div><div class="info-row"><strong>MBTI</strong><span>ISTP</span></div><div class="info-row"><strong>IDENTITY</strong><span>시계지기 토끼 · Clocktower Keeper</span></div><div class="info-row"><strong>WORLD</strong><span>1800년대의 이세계</span></div><div class="info-row"><strong>KEYWORD</strong><span>시계 · 토끼 · 빨강 · 태엽</span></div>
+</div></div></section>
+<section class="section story-section" id="story"><div class="section-head"><span class="eyebrow">A LITTLE TALE</span><h2>THE STORY</h2><p>THE CLOCK THAT STARTED AGAIN</p></div>
+<div class="story-card"><p>때는 1800년대, 이세계의 어느 날. 사키는 위대한 대마법사의 손에서 태어났습니다. 시계탑을 지키라는 사명을 받은 작은 시계지기 토끼였지요.</p>
+<p>언제나 대마법사와 함께 시계탑을 지키며 하루하루 행복하게 살아가던 사키. 하지만 행복은 영원하지 않았습니다. 대마법사 역시 인간이었기에, 결국 피할 수 없는 죽음을 맞이하고 사키의 곁을 떠나게 됩니다.</p>
+<p>홀로 남겨진 사키는 묵묵히 시계탑을 지켰습니다. 긴 시간이 흐르는 동안 몸에는 녹이 슬고, 마침내 움직임마저 멈춰버렸지요. 모두에게 잊혀진 채 버려져 가던 그때—</p>
+<p>여하 언니가 사키를 발견했습니다! 그렇게 다시 태엽이 감긴 사키는 히아신스의 일원이 되어 새로운 시간을 맞이하게 되었답니다.</p>
+<div class="story-end">— AND THE CLOCK BEGINS TO TICK AGAIN —</div></div></section>
+<section class="section gallery" id="gallery"><div class="section-head"><span class="eyebrow">MEMORIES & PORTRAITS</span><h2>GALLERY</h2><p>FRAGMENTS OF SAKI</p></div>
+<div class="gallery-grid"><figure><img src="assets/mask_saki.webp" alt="가면을 든 사키 일러스트"><figcaption>01 — 15살의 주장</figcaption></figure><figure><img src="assets/christmas_saki.webp" alt="산타 의상의 사키 SD 일러스트"><figcaption>02 — A LITTLE CHRISTMAS</figcaption></figure><figure><img src="assets/hero_saki.webp" alt="사키의 붉은 눈과 토끼 귀"><figcaption>03 — THE KEEPER'S EYES</figcaption></figure></div></section>
 
-<section class="section profile" id="profile">
- <div class="wrap">
-  <div class="section-head"><div class="kicker">A TALE BEYOND TIME · SAKI</div><h2>시계지기 기록</h2><div class="section-desc">시계탑에 보관된 작은 수호자의 기록</div></div>
-  <div class="profile-grid">
-   <div class="profile-image"><img src="assets/saki-fullbody.webp" alt="사키 전신 일러스트"><small>CHARACTER FILE / 001</small></div>
-   <div class="profile-info">
-    <div class="info-row"><div class="info-label">NAME</div><div class="info-value"><strong>사키 (SAKI)</strong></div></div>
-    <div class="info-row"><div class="info-label">AGE</div><div class="info-value">300살 이상</div></div>
-    <div class="info-row"><div class="info-label">MBTI</div><div class="info-value">ISTP</div></div>
-    <div class="info-row"><div class="info-label">IDENTITY</div><div class="info-value">시계지기 토끼 · Clocktower Keeper</div></div>
-    <div class="info-row"><div class="info-label">WORLD</div><div class="info-value">1800년대의 이세계</div></div>
-    <div class="info-row"><div class="info-label">KEYWORD</div><div class="info-value">시계 · 토끼 · 빨강 · 태엽</div></div>
-   </div>
+<section class="section fanpage" id="fanpage">
+  <div class="section-head">
+    <span class="eyebrow">A LITTLE CORNER FOR FANS</span>
+    <h2>팬 페이지</h2>
+    <p>사키를 향한 팬들의 그림과 마음을 모으는 공간</p>
   </div>
- </div>
-</section>
-
-<section class="section story" id="story">
- <div class="wrap">
-  <div class="section-head"><div class="kicker">A LITTLE TALE</div><h2>태엽 뒤에 숨겨진 이야기</h2><div class="section-desc">THE STORY · THE CLOCK THAT STARTED AGAIN</div></div>
-  <article class="story-card">
-   <div class="story-title">다시 움직이기 시작한 시계</div>
-   <p>때는 1800년대, 이세계의 어느 날. 사키는 위대한 대마법사의 손에서 태어났습니다. 시계탑을 지키라는 사명을 받은 작은 시계지기 토끼였지요.</p>
-   <p>언제나 대마법사와 함께 시계탑을 지키며 하루하루 행복하게 살아가던 사키. 하지만 행복은 영원하지 않았습니다. 대마법사 역시 인간이었기에, 결국 피할 수 없는 죽음을 맞이하고 사키의 곁을 떠나게 됩니다.</p>
-   <p>홀로 남겨진 사키는 묵묵히 시계탑을 지켰습니다. 긴 시간이 흐르는 동안 몸에는 녹이 슬고, 마침내 움직임마저 멈춰버렸지요. 모두에게 잊혀진 채 버려져 가던 그때—</p>
-   <p>여하 언니가 사키를 발견했습니다! 그렇게 다시 태엽이 감긴 사키는 히아신스의 일원이 되어 새로운 시간을 맞이하게 되었답니다.</p>
-   <div class="story-end">— AND THE CLOCK BEGINS TO TICK AGAIN —</div>
-  </article>
- </div>
-</section>
-
-<section class="section gallery" id="gallery">
- <div class="wrap">
-  <div class="section-head"><div class="kicker">MEMORIES & PORTRAITS</div><h2>추억과 초상</h2><div class="section-desc">시계탑의 앨범에 차곡차곡 모인 사키의 모습</div></div>
-  <div class="gallery-grid">
-   <figure class="gallery-item"><img src="assets/saki-portrait.webp" alt="사키의 얼굴 일러스트"><figcaption>시계지기의 눈빛 <span>01 / PORTRAIT</span></figcaption></figure>
-   <figure class="gallery-item"><img src="assets/saki-chibi.webp" alt="사키 SD 일러스트"><figcaption>작은 시계지기 <span>02 / CHIBI</span></figcaption></figure>
-   <figure class="gallery-item"><img src="assets/saki-expression.webp" alt="사키 표정 일러스트"><figcaption>오늘의 사키 <span>03 / MOMENT</span></figcaption></figure>
+  <div class="fanpage-wrap">
+    <div class="fan-upload">
+      <h3>팬아트 올리기</h3>
+      <p class="fan-help">사키를 그린 일러스트를 자유롭게 공유해 주세요. 그림 제목과 닉네임, 짧은 설명을 함께 남길 수 있어요.</p>
+      <form class="fan-form" id="fan-form">
+        <input id="fan-author" type="text" maxlength="30" placeholder="닉네임 (선택)">
+        <input id="fan-title" type="text" maxlength="60" placeholder="그림 제목 (선택)">
+        <textarea id="fan-desc" maxlength="300" placeholder="그림에 대한 설명을 남겨주세요. (선택)"></textarea>
+        <input id="fan-image" type="file" accept="image/*" required>
+        <button class="fan-submit" type="submit">일러스트 등록하기</button>
+      </form>
+      <div class="fan-status" id="fan-status" aria-live="polite"></div>
+    </div>
+    <div class="fan-wall" id="fan-wall"></div>
+    <div class="fan-empty" id="fan-empty">아직 등록된 팬아트가 없어요.<br>첫 번째 작품을 올려주세요!</div>
   </div>
- </div>
-</section>
-
-<section class="section fanart" id="fanart">
- <div class="wrap">
-  <div class="section-head"><div class="kicker">A LITTLE CORNER FOR FANS</div><h2>팬 페이지</h2><div class="section-desc">사키를 향한 팬들의 그림과 마음을 모으는 공간</div></div>
-  <div class="upload-panel">
-   <form class="upload-form" id="fanForm">
-    <input id="fanName" maxlength="30" placeholder="닉네임" aria-label="닉네임" required>
-    <input id="fanTitle" maxlength="40" placeholder="그림 제목" aria-label="그림 제목" required>
-    <textarea id="fanDesc" maxlength="160" placeholder="짧은 설명을 남겨주세요 (선택)" aria-label="짧은 설명"></textarea>
-    <label class="file-label" for="fanFile">＋<br>일러스트 파일 선택하기<br><small id="fileName">PNG · JPG · WEBP</small><input id="fanFile" type="file" accept="image/png,image/jpeg,image/webp" required></label>
-    <div class="upload-actions"><span class="upload-note">등록한 팬아트는 이 브라우저에 저장됩니다.<br>다른 방문자와 공유하려면 별도의 서버가 필요해요.</span><button class="upload-btn" type="submit">팬아트 등록하기 ↗</button></div>
-   </form>
-  </div>
-  <div class="fan-grid" id="fanGrid"><div class="empty" id="emptyFan">아직 등록된 팬아트가 없어요.<br>첫 번째 작품을 올려주세요!</div></div>
- </div>
 </section>
 </main>
-<footer class="footer"><div class="wrap"><b>SAKI ⚙</b><br>사키의 시계탑을 방문해주셔서 감사합니다.<br>본 페이지는 팬이 제작한 비공식 팬 페이지입니다.</div></footer>
-<button class="backtop" aria-label="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<footer class="footer"><div class="sig">SAKI <span class="gear">⚙</span></div><p>THANK YOU FOR VISITING MY CLOCKTOWER</p></footer>
+
 <script>
-const fileInput=document.getElementById('fanFile');
-fileInput.addEventListener('change',()=>{document.getElementById('fileName').textContent=fileInput.files[0]?.name||'PNG · JPG · WEBP';});
-const form=document.getElementById('fanForm'), grid=document.getElementById('fanGrid');
-function getFans(){try{return JSON.parse(localStorage.getItem('sakiFanArts')||'[]')}catch(e){return []}}
-function renderFans(){
- const fans=getFans(); grid.innerHTML='';
- if(!fans.length){grid.innerHTML='<div class="empty">아직 등록된 팬아트가 없어요.<br>첫 번째 작품을 올려주세요!</div>';return;}
- fans.forEach((f,i)=>{const card=document.createElement('article');card.className='fan-card';
- const img=document.createElement('img');img.src=f.image;img.alt=f.title;
- const h=document.createElement('h3');h.textContent=f.title;
- const p=document.createElement('p');p.textContent='by '+f.name+(f.desc?' · '+f.desc:'');
- card.append(img,h,p);grid.append(card);});
-}
-form.addEventListener('submit',e=>{
- e.preventDefault();const file=fileInput.files[0];if(!file)return;
- if(file.size>2*1024*1024){alert('이미지는 2MB 이하 파일을 선택해 주세요.');return;}
- const reader=new FileReader();reader.onload=()=>{
-  const fans=getFans();fans.unshift({name:document.getElementById('fanName').value.trim(),title:document.getElementById('fanTitle').value.trim(),desc:document.getElementById('fanDesc').value.trim(),image:reader.result});
-  try{localStorage.setItem('sakiFanArts',JSON.stringify(fans));renderFans();form.reset();document.getElementById('fileName').textContent='PNG · JPG · WEBP';}
-  catch(err){alert('브라우저 저장 공간이 부족해요. 이미지 용량을 줄여 다시 시도해 주세요.');}
- };reader.readAsDataURL(file);
+const cursor=document.getElementById('cursor');
+window.addEventListener('mousemove',e=>{cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.style.transform='translate(-50%,-50%) scale(1.35) rotate(25deg)');
+  el.addEventListener('mouseleave',()=>cursor.style.transform='translate(-50%,-50%)');
 });
-renderFans();
+
+const DB_NAME='SakiClocktowerFanPage';
+const STORE_NAME='fanart';
+function openFanDB(){
+  return new Promise((resolve,reject)=>{
+    const request=indexedDB.open(DB_NAME,1);
+    request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains(STORE_NAME))db.createObjectStore(STORE_NAME,{keyPath:'id',autoIncrement:true})};
+    request.onsuccess=()=>resolve(request.result);
+    request.onerror=()=>reject(request.error);
+  });
+}
+async function getFanArt(){
+  const db=await openFanDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE_NAME,'readonly');
+    const req=tx.objectStore(STORE_NAME).getAll();
+    req.onsuccess=()=>resolve(req.result.reverse());
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function saveFanArt(item){
+  const db=await openFanDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE_NAME,'readwrite');
+    tx.objectStore(STORE_NAME).add(item);
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+async function removeFanArt(id){
+  const db=await openFanDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction(STORE_NAME,'readwrite');
+    tx.objectStore(STORE_NAME).delete(Number(id));
+    tx.oncomplete=()=>resolve();
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+const wall=document.getElementById('fan-wall');
+const empty=document.getElementById('fan-empty');
+const status=document.getElementById('fan-status');
+async function renderFanArt(){
+  try{
+    const entries=await getFanArt();
+    wall.replaceChildren();
+    empty.style.display=entries.length?'none':'block';
+    for(const entry of entries){
+      const card=document.createElement('article');card.className='fan-entry';
+      const image=document.createElement('img');image.src=URL.createObjectURL(entry.image);image.alt=entry.title||'팬아트';
+      const title=document.createElement('h4');title.textContent=entry.title||'제목 없음';
+      const description=document.createElement('p');description.textContent=entry.description||'';
+      const author=document.createElement('small');author.textContent='by '+(entry.author||'익명');
+      const del=document.createElement('button');del.className='fan-delete';del.type='button';del.textContent='삭제';
+      del.addEventListener('click',async()=>{if(confirm('이 팬아트를 이 브라우저에서 삭제할까요?')){await removeFanArt(entry.id);renderFanArt()}});
+      card.append(image,title,description,author,del);wall.append(card);
+    }
+  }catch(error){
+    empty.textContent='팬아트를 불러오지 못했어요. 브라우저 저장 공간을 확인해 주세요.';
+    empty.style.display='block';
+  }
+}
+document.getElementById('fan-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const file=document.getElementById('fan-image').files[0];
+  if(!file){status.textContent='먼저 일러스트 파일을 선택해 주세요.';return}
+  if(!file.type.startsWith('image/')){status.textContent='이미지 파일만 등록할 수 있어요.';return}
+  if(file.size>8*1024*1024){status.textContent='파일 크기는 8MB 이하로 등록해 주세요.';return}
+  const submit=event.currentTarget.querySelector('button[type=submit]');
+  submit.disabled=true;status.textContent='일러스트를 등록하고 있어요...';
+  try{
+    await saveFanArt({
+      image:file,
+      title:document.getElementById('fan-title').value.trim(),
+      author:document.getElementById('fan-author').value.trim(),
+      description:document.getElementById('fan-desc').value.trim(),
+      createdAt:Date.now()
+    });
+    event.currentTarget.reset();
+    status.textContent='팬아트가 등록되었어요!';
+    await renderFanArt();
+  }catch(error){
+    status.textContent='저장에 실패했어요. 브라우저 저장 공간을 확인해 주세요.';
+  }finally{submit.disabled=false}
+});
+renderFanArt();
 </script>
+
 </body></html>
