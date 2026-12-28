@@ -63,10 +63,10 @@ a,button{cursor:none}a{color:inherit;text-decoration:none}
 <p class="hero-quote">“멈춰버린 시계에도,<br>다시 태엽을 감아줄 누군가는 있는 법이니까.”</p>
 <p class="hero-sub">붉은 태엽이 다시 움직이기 시작한 순간.</p>
 <a class="cta" href="#profile">MEET THE KEEPER <span>↘</span></a></div>
-<div class="hero-art"><div class="antique-frame"><img src="assets/hero_saki.webp" alt="사키의 일러스트"></div></div><div class="clock-mark">A TALE BEYOND TIME · SAKI</div>
+<div class="hero-art"><div class="antique-frame"><img src="hero_saki.webp" alt="시계탑의 주인"></div></div><div class="clock-mark">A TALE BEYOND TIME · SAKI</div>
 </section>
 <section class="section profile" id="profile"><div class="section-head"><span class="eyebrow">CHARACTER FILE / 001</span><h2>PROFILE</h2><p>ABOUT THE CLOCKWORK RABBIT</p></div>
-<div class="profile-grid"><div class="profile-art"><img src="assets/profile_saki.webp" alt="사키 전신 일러스트"></div><div class="profile-info">
+<div class="profile-grid"><div class="profile-art"><img src="profile_saki.webp" alt="saki profile"></div><div class="profile-info">
 <div class="info-row"><strong>NAME</strong><span>사키 (SAKI)</span></div><div class="info-row"><strong>AGE</strong><span>300살 이상</span></div><div class="info-row"><strong>MBTI</strong><span>ISTP</span></div><div class="info-row"><strong>IDENTITY</strong><span>시계지기 토끼 · Clocktower Keeper</span></div><div class="info-row"><strong>WORLD</strong><span>1800년대의 이세계</span></div><div class="info-row"><strong>KEYWORD</strong><span>시계 · 토끼 · 빨강 · 태엽</span></div>
 </div></div></section>
 <section class="section story-section" id="story"><div class="section-head"><span class="eyebrow">A LITTLE TALE</span><h2>THE STORY</h2><p>THE CLOCK THAT STARTED AGAIN</p></div>
@@ -76,7 +76,7 @@ a,button{cursor:none}a{color:inherit;text-decoration:none}
 <p>여하 언니가 사키를 발견했습니다! 그렇게 다시 태엽이 감긴 사키는 히아신스의 일원이 되어 새로운 시간을 맞이하게 되었답니다.</p>
 <div class="story-end">— AND THE CLOCK BEGINS TO TICK AGAIN —</div></div></section>
 <section class="section gallery" id="gallery"><div class="section-head"><span class="eyebrow">MEMORIES & PORTRAITS</span><h2>GALLERY</h2><p>FRAGMENTS OF SAKI</p></div>
-<div class="gallery-grid"><figure><img src="assets/mask_saki.webp" alt="가면을 든 사키 일러스트"><figcaption>01 — 15살의 주장</figcaption></figure><figure><img src="assets/christmas_saki.webp" alt="산타 의상의 사키 SD 일러스트"><figcaption>02 — A LITTLE CHRISTMAS</figcaption></figure><figure><img src="assets/hero_saki.webp" alt="사키의 붉은 눈과 토끼 귀"><figcaption>03 — THE KEEPER'S EYES</figcaption></figure></div></section>
+<div class="gallery-grid"><figure><img src="mask_saki.webp" alt="15살의 주"><figcaption>01 — 15살의 주장</figcaption></figure><figure><img src="christmas_saki.webp" alt="santa saki"><figcaption>02 — A LITTLE CHRISTMAS</figcaption></figure><figure><img src="assets/hero_saki.webp" alt="사키의 붉은 눈과 토끼 귀"><figcaption>03 — THE KEEPER'S EYES</figcaption></figure></div></section>
 
 <section class="section fanpage" id="fanpage">
   <div class="section-head">
@@ -177,7 +177,7 @@ document.getElementById('fan-form').addEventListener('submit',async event=>{
   const file=document.getElementById('fan-image').files[0];
   if(!file){status.textContent='먼저 일러스트 파일을 선택해 주세요.';return}
   if(!file.type.startsWith('image/')){status.textContent='이미지 파일만 등록할 수 있어요.';return}
-  if(file.size>8*1024*1024){status.textContent='파일 크기는 8MB 이하로 등록해 주세요.';return}
+  if(file.size>8*1024*1024){status.textContent='파일 크기는 10MB 이하로 등록해 주세요.';return}
   const submit=event.currentTarget.querySelector('button[type=submit]');
   submit.disabled=true;status.textContent='일러스트를 등록하고 있어요...';
   try{
