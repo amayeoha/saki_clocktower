@@ -588,27 +588,31 @@ form.addEventListener('submit',async event => {
 if (SUPABASE_URL.startsWith('https://') &&
     SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_') &&
     window.supabase && window.supabase.createClient) {
+
   db = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_PUBLISHABLE_KEY
   );
-}
+
   db.auth.getSession().then(async ({data}) => {
     currentUser = data.session ? data.session.user : null;
     updateAdminUI();
     await renderFanArt();
     await renderNotices();
   });
+
   db.auth.onAuthStateChange((_event,session) => {
     currentUser = session ? session.user : null;
     updateAdminUI();
     renderFanArt();
     renderNotices();
   });
-  // 새 댓글을 15초 간격으로 다시 확인합니다.
+
   window.setInterval(() => refreshComments.forEach(fn => fn()),15000);
+
 } else {
   showError('Supabase 연결 정보가 아직 입력되지 않았어요. Project URL과 Publishable key를 index.html에 입력해 주세요.');
+}
 }
 </script>
 
