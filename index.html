@@ -159,8 +159,8 @@ nav a:hover{color:#e6bd83}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* 사키의 시계탑 공유 팬아트 / 댓글 */
-const SUPABASE_URL = 'https://gkkraidcxwrjtnwtzjda.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_cD0kvWk36qv9CYPpsZNAnA_oq_pzG2H';
+const SUPABASE_URL = '여기에_Project_URL_입력';
+const SUPABASE_PUBLISHABLE_KEY = '여기에_Publishable_Key_입력';
 
 const cursor = document.getElementById('cursor');
 if (cursor) {
@@ -357,9 +357,9 @@ form.addEventListener('submit',async event => {
   }
 });
 
-if (SUPABASE_URL.startsWith('https://gkkraidcxwrjtnwtzjda.supabase.co') &&
+if (SUPABASE_URL.startsWith('https://') &&
     SUPABASE_PUBLISHABLE_KEY &&
-    !SUPABASE_PUBLISHABLE_KEY.includes('sb_publishable_cD0kvWk36qv9CYPpsZNAnA_oq_pzG2H') &&
+    !SUPABASE_PUBLISHABLE_KEY.includes('여기에_') &&
     window.supabase && window.supabase.createClient) {
   db = window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
   renderFanArt();
