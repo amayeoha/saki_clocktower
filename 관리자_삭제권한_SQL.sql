@@ -7,24 +7,24 @@ DROP POLICY IF EXISTS "fanarts_admin_delete_only" ON public.fanarts;
 CREATE POLICY "fanarts_admin_delete_only"
 ON public.fanarts AS RESTRICTIVE
 FOR DELETE TO public
-USING (auth.uid() = 'PASTE_ADMIN_USER_UUID_HERE'::uuid);
+USING (auth.uid() = '293af2bc-de90-4e41-aa7e-e74128c71990'::uuid);
 
 -- 삭제를 허용하는 기본 정책(관리자 UID만 허용)
 DROP POLICY IF EXISTS "fanarts_admin_delete_allow" ON public.fanarts;
 CREATE POLICY "fanarts_admin_delete_allow"
 ON public.fanarts
 FOR DELETE TO authenticated
-USING (auth.uid() = 'PASTE_ADMIN_USER_UUID_HERE'::uuid);
+USING (auth.uid() = '293af2bc-de90-4e41-aa7e-e74128c71990'::uuid);
 
 -- Storage 이미지 파일도 관리자만 삭제 가능
 DROP POLICY IF EXISTS "fanart_storage_admin_delete_only" ON storage.objects;
 CREATE POLICY "fanart_storage_admin_delete_only"
 ON storage.objects AS RESTRICTIVE
 FOR DELETE TO public
-USING (bucket_id = 'fanart' AND auth.uid() = 'PASTE_ADMIN_USER_UUID_HERE'::uuid);
+USING (bucket_id = 'fanart' AND auth.uid() = '293af2bc-de90-4e41-aa7e-e74128c71990'::uuid);
 
 DROP POLICY IF EXISTS "fanart_storage_admin_delete_allow" ON storage.objects;
 CREATE POLICY "fanart_storage_admin_delete_allow"
 ON storage.objects
 FOR DELETE TO authenticated
-USING (bucket_id = 'fanart' AND auth.uid() = 'PASTE_ADMIN_USER_UUID_HERE'::uuid);
+USING (bucket_id = 'fanart' AND auth.uid() = '293af2bc-de90-4e41-aa7e-e74128c71990'::uuid);
