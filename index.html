@@ -653,4 +653,20 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 </script>
+  <script>
+(() => {
+  const cursor = document.getElementById('cursor');
+  if (!cursor) return;
+
+  cursor.style.display = 'block';
+  cursor.style.position = 'fixed';
+  cursor.style.zIndex = '99999';
+  cursor.style.pointerEvents = 'none';
+
+  document.addEventListener('mousemove', (event) => {
+    cursor.style.left = event.clientX + 'px';
+    cursor.style.top = event.clientY + 'px';
+  });
+})();
+</script>
 </body></html>
