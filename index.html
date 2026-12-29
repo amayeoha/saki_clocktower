@@ -588,7 +588,11 @@ form.addEventListener('submit',async event => {
 if (SUPABASE_URL.startsWith('https://') &&
     SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_') &&
     window.supabase && window.supabase.createClient) {
-  db = window.const SUPABASE_ANON_KEY = "비공개";
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+}
   db.auth.getSession().then(async ({data}) => {
     currentUser = data.session ? data.session.user : null;
     updateAdminUI();
