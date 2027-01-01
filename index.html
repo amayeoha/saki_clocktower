@@ -353,11 +353,27 @@ async function loadComments(fanartId, list, note) {
     list.append(node('p','comment-empty','첫 번째 댓글을 남겨보세요!'));
     return;
   }
-  data.forEach(item => {
-    const row = node('div','comment-item');
-    row.append(node('strong','',item.nickname),node('p','',item.content));
-    list.append(row);
-  });
+   const { error } = await db
+        .from('fanart_comments')
+        .delete()
+        .eq('id', item.id);
+
+      if (error) {
+        console.error(error);
+        note.textContent = '댓글 삭제 실패: ' + error.message;
+        del.disabled = false;
+        del.textContent = '삭제';
+        return;
+      }
+
+      await loadComments(fanartId, list, note);
+    });
+
+    row.append(del);
+  }
+
+  list.append(row);
+});
   note.textContent = '';
 }
 
