@@ -296,7 +296,10 @@ function updateAdminUI() {
 
 adminLoginForm.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!db) return;
+  if (!db) {
+  adminState.textContent = '서버 연결이 되지 않았어요. 잠시 후 다시 시도해 주세요.';
+  return;
+}
   const submit = adminLoginForm.querySelector('button[type="submit"]');
   submit.disabled = true;
   adminState.textContent = '로그인 중...';
@@ -306,7 +309,7 @@ adminLoginForm.addEventListener('submit', async event => {
   submit.disabled = false;
   if (error) {
     adminState.textContent = '로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.';
-    console.error(loadError);
+    console.error(error);
     return;
   }
   currentUser = data.user;
