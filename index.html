@@ -342,40 +342,63 @@ async function loadComments(fanartId, list, note) {
     .select('id,nickname,content,created_at')
     .eq('fanart_id', fanartId)
     .order('created_at', {ascending:true});
+
   if (error) {
     note.textContent = '댓글을 불러오지 못했어요.';
     console.error(error);
     return;
   }
+
   list.replaceChildren();
+
   if (!data || data.length === 0) {
     list.append(node('p','comment-empty','첫 번째 댓글을 남겨보세요!'));
+    note.textContent = '';
     return;
   }
-   const { error } = await db
-        .from('fanart_comments')
-        .delete()
-        .eq('id', item.id);
 
-      if (error) {
-        console.error(error);
-        note.textContent = '댓글 삭제 실패: ' + error.message;
-        del.disabled = false;
-        del.textContent = '삭제';
-        return;
-      }
+  data.forEach(item => {
+    const row = node('div','comment-item');
+    row.append(
+      node('strong','',item.nickname),
+      node('p','',item.content)
+    );
 
-      await loadComments(fanartId, list, note);
-    });
+    if (isAdmin && currentUser &&
+        currentUser.id === ADMIN_USER_ID) {
+      const del = node('button','comment-delete','댓글 삭제');
+      del.type = 'button';
 
-    row.append(del);
-  }
+      del.addEventListener('click', async () => {
+        if (!confirm('이 댓글을 삭제할까요?')) return;
 
-  list.append(row);
-});
+        del.disabled = true;
+        del.textContent = '삭제 중...';
+
+        const {error: deleteError} = await db
+          .from('fanart_comments')
+          .delete()
+          .eq('id', item.id);
+
+        if (deleteError) {
+          console.error(deleteError);
+          note.textContent = '댓글 삭제 실패: ' + deleteError.message;
+          del.disabled = false;
+          del.textContent = '댓글 삭제';
+          return;
+        }
+
+        await loadComments(fanartId, list, note);
+      });
+
+      row.append(del);
+    }
+
+    list.append(row);
+  });
+
   note.textContent = '';
 }
-
 function commentArea(entry) {
   const area = node('div','fan-comments');
   const list = node('div','comment-list');
