@@ -297,7 +297,8 @@ function updateAdminUI() {
 adminLoginForm.addEventListener('submit', async event => {
   event.preventDefault();
   if (!db) {
-  adminState.textContent = '서버 연결이 되지 않았어요. 잠시 후 다시 시도해 주세요.';
+  adminState.textContent = 'Supabase 연결에 실패했어요. 새로고침 후 다시 시도해 주세요.';
+  console.error('Supabase client is not initialized.');
   return;
 }
   const submit = adminLoginForm.querySelector('button[type="submit"]');
