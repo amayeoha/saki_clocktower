@@ -630,15 +630,6 @@ noticeForm.addEventListener('submit', async event => {
           upsert: false
         });
 
-      if (uploadError) throw uploadError;
-    }
-
-    const {error: insertError} = await db.from('notices').insert({
-      title: document.getElementById('notice-title').value.trim(),
-      content: document.getElementById('notice-content').value.trim(),
-      image_path: uploadedPath
-    });
-
     if (insertError) throw insertError;
 
     noticeForm.reset();
