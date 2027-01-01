@@ -286,7 +286,7 @@ adminLoginForm.addEventListener('submit', async event => {
   submit.disabled = false;
   if (error) {
     adminState.textContent = '로그인에 실패했어요. 이메일과 비밀번호를 확인해 주세요.';
-    console.error(error);
+    console.error(loadError);
     return;
   }
   currentUser = data.user;
