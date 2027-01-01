@@ -219,18 +219,23 @@ nav a:hover{color:#e6bd83}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const noticeImage = document.getElementById('notice-image');
+const noticeImage = document.getElementById('notice-image');
 const noticeImagePreview = document.getElementById('notice-image-preview');
 
-noticeImage.addEventListener('change', () => {
-  const file = noticeImage.files[0];
-  if (!file) {
-    noticeImagePreview.style.display = 'none';
-    return;
-  }
-  noticeImagePreview.src = URL.createObjectURL(file);
-  noticeImagePreview.style.display = 'block';
-});
+if (noticeImage && noticeImagePreview) {
+  noticeImage.addEventListener('change', function () {
+    const file = this.files[0];
+
+    if (!file) {
+      noticeImagePreview.removeAttribute('src');
+      noticeImagePreview.style.display = 'none';
+      return;
+    }
+
+    noticeImagePreview.src = URL.createObjectURL(file);
+    noticeImagePreview.style.display = 'block';
+  });
+}
 /* 사키의 시계탑 공유 팬아트 / 댓글 */
 const SUPABASE_URL = 'https://gkkraidcxwrtjnwtzjda.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_cD0kvWk36qv9CYPpsZNAnA_oq_pzG2H';
