@@ -435,10 +435,10 @@ form.addEventListener('submit',async event => {
     }
     button.disabled = true;
     note.textContent = '댓글을 등록하고 있어요...';
-    const {error} = await db.from('fanart_comments').insert({
+    const {error: loadError} = await db.from('fanart_comments').insert({
       fanart_id:entry.id,nickname:name,content:message
     });
-    if (error) {
+    if (loadError) {
       console.error(error);
       note.textContent = '댓글 등록에 실패했어요. 잠시 후 다시 시도해 주세요.';
     } else {
