@@ -518,8 +518,9 @@ async function renderFanArt() {
 
 async function renderNotices() {
   const {data, error} = await db.from('notices')
-    .select('id,title,content,created_at')
+    .select('id,title,content,created_at,image_path')
     .order('created_at',{ascending:false});
+
   if (error) {
     console.error('Notice load failed:',error);
     noticeList.replaceChildren();
@@ -527,33 +528,58 @@ async function renderNotices() {
     noticeEmpty.hidden = false;
     return;
   }
+
   noticeList.replaceChildren();
   noticeEmpty.hidden = !!(data && data.length);
+
   if (!data || !data.length) return;
+
   data.forEach(item => {
     const card = node('article','notice-card');
     const heading = node('h3','',item.title || '제목 없음');
     const date = node('time','',new Date(item.created_at).toLocaleString('ko-KR'));
     const body = node('p','',item.content || '');
+
     card.append(heading,date,body);
+
+    if (item.image_path) {
+      const {data:imageData} = db.storage
+        .from('fanart')
+        .getPublicUrl(item.image_path);
+
+      const img = document.createElement('img');
+      img.src = imageData.publicUrl;
+      img.alt = item.title || '공지 사진';
+      img.style.cssText = 'display:block;max-width:100%;height:auto;border-radius:10px;margin-top:12px;';
+
+      card.append(img);
+    }
+
     if (isAdmin) {
       const del = node('button','notice-delete','삭제');
       del.type = 'button';
+
       del.addEventListener('click',async () => {
         if (!window.confirm('이 공지를 삭제할까요?')) return;
+
         del.disabled = true;
+
         const {error:deleteError} = await db.from('notices').delete().eq('id',item.id);
+
         if (deleteError) {
           console.error(deleteError);
           del.disabled = false;
           noticeStatus.textContent = '공지 삭제에 실패했어요: ' + (deleteError.message || '권한을 확인해 주세요.');
           return;
         }
+
         noticeStatus.textContent = '공지를 삭제했어요.';
         await renderNotices();
       });
+
       card.append(del);
     }
+
     noticeList.append(card);
   });
 }
