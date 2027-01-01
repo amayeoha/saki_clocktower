@@ -659,16 +659,6 @@ noticeForm.addEventListener('submit', async event => {
     submit.disabled = false;
   }
 });
-  submit.disabled = false;
-  if (error) {
-    console.error(error);
-    noticeStatus.textContent = '공지 등록에 실패했어요: ' + (error.message || '권한을 확인해 주세요.');
-    return;
-  }
-  noticeForm.reset();
-  noticeStatus.textContent = '공지를 등록했어요.';
-  await renderNotices();
-});
 
 form.addEventListener('submit',async event => {
   event.preventDefault();
